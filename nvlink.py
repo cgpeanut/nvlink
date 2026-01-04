@@ -4,6 +4,18 @@ import time
 import os
 import subprocess
 from typing import Tuple, List, Optional
+## 
+# This PyTorch module provides a comprehensive NVLink benchmarking suite that:
+# get_nvlink_status() - Queries nvidia-smi to detect NVLink availability and status
+# check_nvlink_p2p_access() - Verifies peer-to-peer access between GPUs
+# benchmark_nvlink_allreduce() - Measures NCCL collective communication bandwidth via NVLink
+# benchmark_nvlink_p2p_transfer() - Measures unidirectional GPU-to-GPU transfer rates
+# benchmark_nvlink_bidirectional() - Measures simultaneous bidirectional transfer 
+# (matching GA102's 112.5 GB/sec theoretical bandwidth)
+# run_nvlink_benchmark_suite() - Comprehensive test across multiple transfer sizes
+# Helper functions - Statistics calculation and formatted report generation
+# The benchmarks align with the GA102 NVLink specifications from the whitepaper 
+# (4 links providing 56.25 GB/sec per direction, 112.5 GB/sec bidirectional).
 
 def get_nvlink_status() -> dict:
     """
